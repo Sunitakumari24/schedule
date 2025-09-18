@@ -1,0 +1,142 @@
+ body {
+  font-family: Arial, sans-serif;
+  background-image: linear-gradient(to right, #bfd1f1, #cfdef3); /* soft light grey-blue background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Heading */
+.schedule-heading {
+  text-align: center;
+  font-size: 32px;
+  color: #1f3c88; /* professional deep blue */
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Schedule container with outer border */
+.schedule-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 700px;
+  border: 2px solid #1f3c88; /* deep blue outer border */
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+  background: #ffffff; /* white box for clean look */
+}
+
+/* Each schedule item as grid with two columns */
+.schedule-item {
+  display: grid;
+  grid-template-columns: 200px auto;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f0f4f8; /* very light grey-blue */
+  border: none;
+  align-items: center;
+  text-align: left;
+  gap: 10rem;
+}
+.schedule-item:hover {
+  background-color: #eceef2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+/* Time column */
+.time {
+  font-weight: bold;
+  color: #1f3c88; /* same deep blue for time */
+  justify-self: center;
+  font-size: 20px;
+}
+
+/* Activity column */
+.activity {
+  color: #333333; /* dark grey text for readability */
+  justify-self: start;
+  font-size: 20px;
+  
+}
+@media (max-width: 768px) {
+  .schedule-container {
+    width: 100%; /* pura screen cover kare */
+  }
+
+  .schedule-item {
+    grid-template-columns: 1fr; /* choti screen me 1 column */
+    text-align: center;
+    gap: 10px;
+  }
+
+  .time {
+    justify-self: center;
+  }
+
+  .activity {
+    justify-self: center;
+  }
+}
+ 
+/* 1) Time (Left to Right) */
+@keyframes slideInLeftFix {
+  from {
+    opacity: 0;
+    transform: translateX(-40px); /* left se aayega */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);     /* apni jagah pe fix */
+  }
+}
+
+/* 2) Activity/Work (Right to Left) */
+@keyframes slideInRightFix {
+  from {
+    opacity: 0;
+    transform: translateX(40px);  /* right se aayega */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);     /* apni jagah pe fix */
+  }
+}
+
+/* Apply on schedule items */
+.schedule-item .time {
+  opacity: 0;
+  animation: slideInLeftFix 2.5s ease-out forwards;
+}
+
+.schedule-item .activity {
+  opacity: 0;
+  animation: slideInRightFix 2.5s ease-out forwards;
+  animation-delay: 0.12s; /* thoda delay for smoothness */
+}
+
+/* Stagger row-wise */
+.schedule-item:nth-child(1) .time { animation-delay: 0.10s; }
+.schedule-item:nth-child(1) .activity { animation-delay: 0.22s; }
+
+.schedule-item:nth-child(2) .time { animation-delay: 0.30s; }
+.schedule-item:nth-child(2) .activity { animation-delay: 0.42s; }
+
+.schedule-item:nth-child(3) .time { animation-delay: 0.50s; }
+.schedule-item:nth-child(3) .activity { animation-delay: 0.62s; }
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .schedule-item .time,
+  .schedule-item .activity {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
